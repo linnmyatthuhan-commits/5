@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steph 💗 Yann</title>
+
+<style>
+body{
+  margin:0;
+  font-family: "Courier New", monospace;
+  background: linear-gradient(180deg,#e9ddff,#f7f3ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* MAIN BOX */
+.container{
+  width:90%;
+  max-width:800px;
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(120,90,160,0.2);
+  border:3px solid #d6c2ff;
+}
+
+/* SCREEN SYSTEM */
+.screen{ display:none; }
+.screen.active{ display:block; }
+
+/* TEXT */
+h1,h2{
+  text-align:center;
+  color:#6b4fb3;
+}
+
+.dialog{
+  background:#f4eeff;
+  border:3px solid #c9b6ff;
+  padding:20px;
+  border-radius:15px;
+  margin:15px 0;
+  line-height:1.6;
+  color:#4b3b6b;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:2px solid #c9b6ff;
+  margin-top:10px;
+  background:#fbf8ff;
+}
+
+/* BUTTON */
+button{
+  background:#b79cff;
+  color:white;
+  border:none;
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#a688ff;
+}
+
+/* CARDS */
+.memory-card{
+  background:#e7ddff;
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0;
+  cursor:pointer;
+  border:2px solid #d6c2ff;
+}
+
+.hidden{ display:none; }
+
+.center{ text-align:center; }
+.center{
+  text-align:center;
+  margin-top:30px;
+}
+
+img{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 🎮 INTRO SCREEN -->
+<div class="screen active" id="intro">
+
+<h1> Hihii yann</h1>
+
+<div class="dialog">
+<span id="l1"></span><br><br>
+<span id="l2"></span><br><br>
+<span id="l3"></span>
+</div>
+
+<div class="center">
+<button id="startBtn" style="display:none;" onclick="showScreen('memory1')">
+Begin Adventure!💗
+</button>
+</div>
+
+</div>
+
+<!-- 📱 MEMORY 1 -->
+<div class="screen" id="memory1">
+
+<h2>A few questionss for u😺</h2>
+
+<div class="dialog">
+Who's my favorite person?
+</div>
+
+<input id="msg">
+
+<div class="center">
+<button onclick="checkMsg()">Unlock Memory</button>
+</div>
+
+</div>
+
+<!-- 📅 MEMORY 2 -->
+<div class="screen" id="memory2">
+
+<h2>📅 Anniversary Shrine</h2>
+
+<div class="dialog">
+When's our anniversary? (DD/MM/YY)
+</div>
+
+<input id="anni">
+
+<div class="center">
+<button onclick="checkAnni()">Open Shrine</button>
+</div>
+
+</div>
+
+<!-- ❤️ MEMORY 3 -->
+<div class="screen" id="memory3">
+
+<h2>❤️ Memory Collection</h2>
+
+<div class="memory-card" onclick="reveal(this)">
+Memory 1
+<p class="hidden">Who said I love u first? welll, it's u obvii and i got scared lol😭</p>
+</div>
+
+<div class="memory-card" onclick="reveal(this)">
+Memory 2
+<p class="hidden">First time we played games together? August 5th uhh i think🥲</p>
+</div>
+
+<div class="memory-card" onclick="reveal(this)">
+Memory 3
+<p class="hidden">Total number of messages:42871 and countingg💓</p>
+</div>
+
+<div class="center">
+<button onclick="showScreen('final')">Continue</button>
+</div>
+</div>
+
+
+
+<!-- 🌸 ENDING -->
+<div class="screen" id="final">
+
+<h2>🌸 I Love You</h2>
+
+<div class="dialog">
+
+🏆 Achievement Unlocked<br><br>
+
+5 Months Together 💗<br><br>
+
+Hi yannn,<br><br>
+
+Honestly yann if u were to tell me a few months ago that we would get this far, i wouldn't have believed u.
+There's no one else i would rather call every night u knoww. Even if we aren't doing anything special, it's still precious to me because you're theree.
+I can't name just one thing i love about uu so here are a few out of many. I love your silliness, your humor, your kindness and overall just everything about u.
+Thank you so much babyyy you've really become the brightest part of my life, i love u❤️ Thank you for listening to me, encouraging me and believing in me even when life gets busy. 
+No matter how far apart we are, u always know how to make my dayy and just know that i'll choose u over anyone else.
+Happy 5 out of the many more months to come yann 💕
+
+</div>
+
+</div>
+
+<script>
+
+/* SCREEN SWITCH */
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>{
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+/* INTRO ANIMATION */
+const lines = [
+  "Sooo it's been 5 months",
+  "Let's take a trip down memory laneeee",
+  "Our everyday texts started from:"
+];
+
+let i = 0;
+
+function type(text, el, cb){
+  let index = 0;
+  let target = document.getElementById(el);
+
+  let interval = setInterval(()=>{
+    target.innerHTML += text[index];
+    index++;
+    if(index >= text.length){
+      clearInterval(interval);
+      setTimeout(cb, 500);
+    }
+  },40);
+}
+
+function intro(){
+  type(lines[0], "l1", ()=>{
+    type(lines[1], "l2", ()=>{
+      type(lines[2], "l3", ()=>{
+        document.getElementById("l3").innerHTML +=
+        "<br><br><b>play genshin frr</b>";
+
+        document.getElementById("startBtn").style.display = "block";
+      });
+    });
+  });
+}
+function checkMsg(){
+  let v = document.getElementById("msg").value.trim().toLowerCase();
+
+  if(v === "waiyan"){
+    alert("duhh who else would it be")
+    showScreen("memory2");
+  } else {
+    alert("Try again :p");
+  }
+}
+
+window.onload = intro;
+
+function checkAnni(){
+  let v = document.getElementById("anni").value.trim();
+  if(v === "24/01/26"){
+    alert("yeaaa it's 7 months from noww")
+    showScreen("memory3");
+  } else {
+    alert("Wronggg 🤨");
+  }
+}
+
+/* REVEAL */
+function reveal(el){
+  el.querySelector("p").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
